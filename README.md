@@ -17,8 +17,7 @@ To update the demo later, upload a new `index.html` over the old one.
 
 ## Notes
 
-- Built for a desktop screen (designed at 1920 px wide and scaled to fit the window). It has not been tested on phones or touch screens.
-- The page asks for the shared demo password once per browser tab. The check runs in the browser, so treat it as a courtesy barrier, not as security.
+- Built for a desktop screen (designed at 1920 px wide and scaled to fit the window). 
+- The page asks for the shared demo password once per browser tab. The check runs in the browser.
 - Presenter controls: the **DEMO** button (bottom left) or Alt+Shift+P.
 - Exported on 9 December 2026 from the published Claude artifact, version `1796837095-0637`. The React source in `LAS-React/original-flow` does not include the edits made on 8 and 9 December 2026.
-- Edited in this repository on 9 December 2026, not in the Claude artifact or the React source: the "Good to know" labels are removed from the next-step hints (the paragraph gap stays); the feature guide's section labels use the guide's green with more space above them; hint text no longer leaves single words or tier letters alone on a line; and the Recipients list in the set-up form closes on any click outside it, including on the guide card (with the list open, a click on the dark backdrop closes only the list, not the form); guide text is 0.5 px larger (card body 14 px on a 1920 px window) and no guide text renders below 12 px at any window size; the restart button in the top bar now reads "Restart" beside its icon.
