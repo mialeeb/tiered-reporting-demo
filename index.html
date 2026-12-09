@@ -305,19 +305,22 @@ The reason for securing the transponder is stated as the instruction states it. 
 .og-x{appearance:none;border:0;background:transparent;color:var(--og-text-2);width:24px;height:24px;border-radius:6px;cursor:pointer;display:grid;place-items:center;margin:-4px -6px -4px 0}
 .og-x:hover{background:rgba(255,255,255,.1);color:#fff}
 .og-x svg{width:16px;height:16px}
-.og-title{margin:0 0 .35em;font:600 1.15em/1.3 Roboto,Inter,sans-serif;color:#fff}
+.og-title{margin:0 0 .35em;font:600 1.15em/1.3 Roboto,Inter,sans-serif;color:#fff;text-wrap:pretty}
 .og-body{color:var(--og-text)}
-.og-body p{margin:0 0 .5em}
+.og-body p{margin:0 0 .5em;text-wrap:pretty}
 .og-body p:last-child{margin-bottom:0}
 .og-body b{font-weight:600;color:#fff}
-.og-body .og-why{color:inherit}
-.og-body .og-lbl{display:block;font:700 .74em/1.2 Inter,Roboto,sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#8EC5FF;margin-bottom:2px}
-.og-body .og-note{color:var(--og-text-2);font-size:.93em}
+.og-body .og-why{color:inherit;margin-top:1em}
+.og-body .og-why:first-child{margin-top:0}
+.og-body .og-lbl{display:block;font:700 .74em/1.2 Inter,Roboto,sans-serif;letter-spacing:.8px;text-transform:uppercase;color:var(--og-teal-soft);margin-bottom:4px}
+.og-body .og-note{color:var(--og-text-2);font-size:.93em;margin-top:.8em}
+.og-body .og-note:first-child{margin-top:0}
+.og-nw{white-space:nowrap}
 .og-opts{display:grid;grid-template-columns:1fr 1fr;gap:.55em;margin-top:.7em}
 .og-opt{appearance:none;display:flex;gap:.6em;align-items:flex-start;text-align:left;border:1px solid var(--og-line);background:rgba(255,255,255,.04);color:var(--og-text);border-radius:8px;padding:.6em .7em;font:inherit;line-height:1.35;cursor:pointer}
 .og-opt:hover{background:rgba(125,227,212,.12);border-color:rgba(125,227,212,.5)}
 .og-opt b{display:block;color:#fff;font-weight:600}
-.og-opt .og-desc{display:block;color:var(--og-text-2);font-size:.93em}
+.og-opt .og-desc{display:block;color:var(--og-text-2);font-size:.93em;text-wrap:pretty}
 .og-opt--done b{color:var(--og-text-2)}
 .og-num{flex:none;display:grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;background:var(--og-teal-soft);color:#062B27;font:700 .85em/1 Inter,Roboto,sans-serif}
 .og-opt--done .og-num{background:transparent;color:var(--og-teal-soft);border:1.5px solid rgba(125,227,212,.6)}
@@ -852,6 +855,45 @@ The reason for securing the transponder is stated as the instruction states it. 
     else if (!rafId) rafId = requestAnimationFrame(frame);
   }
 
+  /* Typography: keep tier names, hyphenated words and the last word of a line from being stranded. */
+  var NBSP = '\u00A0';
+  function textNodesIn(node) {
+    var out = [], w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) { if (!(n.parentNode.closest && n.parentNode.closest('.og-lbl, .og-num'))) out.push(n); }
+    return out;
+  }
+  function tidyBlock(bl, wrapHyphens) {
+    textNodesIn(bl).forEach(function (n) {
+      n.data = n.data.replace(/\b(Class(?:ification)?|Tiers?) (?=[A-Z0-9]\b)/g, '$1' + NBSP);
+      if (!wrapHyphens || !/[A-Za-z0-9]-[A-Za-z0-9]/.test(n.data)) return;
+      var re = /[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g, m, last = 0, frag = document.createDocumentFragment();
+      while ((m = re.exec(n.data))) {
+        if (m[0].length > 22) continue;
+        frag.appendChild(document.createTextNode(n.data.slice(last, m.index)));
+        var sp = document.createElement('span'); sp.className = 'og-nw'; sp.textContent = m[0]; frag.appendChild(sp);
+        last = m.index + m[0].length;
+      }
+      if (!last) return;
+      frag.appendChild(document.createTextNode(n.data.slice(last)));
+      n.parentNode.replaceChild(frag, n);
+    });
+    var nodes = textNodesIn(bl), words = 0;
+    nodes.forEach(function (n) { words += (n.data.match(/\S+/g) || []).length; });
+    if (words < 4) return;
+    var seen = false;
+    for (var i = nodes.length - 1; i >= 0; i--) {
+      var d = nodes[i].data, j = d.length - 1;
+      for (; j >= 0; j--) {
+        if (d[j] !== ' ' && d[j] !== '\n') seen = true;
+        else if (seen) { nodes[i].data = d.slice(0, j) + NBSP + d.slice(j + 1); return; }
+      }
+    }
+  }
+  function tidy(root) {
+    var blocks = root.querySelectorAll('.og-title, .og-body p, .og-desc, .og-opt b, .og-alt');
+    for (var i = 0; i < blocks.length; i++) tidyBlock(blocks[i], !blocks[i].classList.contains('og-alt'));
+  }
+
   function render(step) {
     eyebrowEl.textContent = step.eyebrow || '';
     titleEl.textContent = step.title;
@@ -904,6 +946,7 @@ The reason for securing the transponder is stated as the instruction states it. 
       });
     }
     footEl.hidden = !footEl.childNodes.length;
+    tidy(callout);
     callout.classList.toggle('og-callout--wide', !!step.dock);
     var wasHidden = callout.hidden;
     callout.hidden = false;

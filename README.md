@@ -21,3 +21,4 @@ To update the demo later, upload a new `index.html` over the old one.
 - The page asks for the shared demo password once per browser tab. The check runs in the browser, so treat it as a courtesy barrier, not as security.
 - Presenter controls: the **DEMO** button (bottom left) or Alt+Shift+P.
 - Exported on 9 December 2026 from the published Claude artifact, version `1796837095-0637`. The React source in `LAS-React/original-flow` does not include the edits made on 8 and 9 December 2026.
+- Edited in this repository on 9 December 2026: guide hint labels ("Good to know", "In this demo" and so on) now use the guide's green, have more space above them, and hint text no longer leaves single words or tier letters alone on a line. These edits are not in the Claude artifact or the React source.
