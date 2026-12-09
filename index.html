@@ -269,7 +269,7 @@ The reason for securing the transponder is stated as the instruction states it. 
 /* Entry buttons in the top bar */
 .og-bar{position:fixed;display:flex;gap:10px;align-items:center;pointer-events:auto;transform-origin:50% 50%;white-space:nowrap}
 .og-pill{appearance:none;border:1.5px solid transparent;border-radius:999px;height:32px;padding:0 14px 0 10px;display:inline-flex;align-items:center;gap:7px;
-  font:600 13px/1 Inter,Roboto,system-ui,sans-serif;letter-spacing:.1px;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+  font:600 13.5px/1 Inter,Roboto,system-ui,sans-serif;letter-spacing:.1px;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
 .og-pill svg{width:18px;height:18px;flex:none}
 .og-pill:focus-visible,.og-callout button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .og-pill--main{background:var(--og-teal-soft);color:#062B27;position:relative}
@@ -292,7 +292,7 @@ The reason for securing the transponder is stated as the instruction states it. 
 @keyframes ogPulse{0%,100%{box-shadow:0 0 0 3px rgba(15,165,150,.28)}50%{box-shadow:0 0 0 9px rgba(15,165,150,.08)}}
 
 /* Callout card */
-.og-callout{position:fixed;font-size:calc(13.5px*var(--og-k,1));width:24em;max-width:calc(100vw - 16px);background:var(--og-ink);color:var(--og-text);border-radius:10px;padding:1.04em 1.18em;pointer-events:auto;
+.og-callout{position:fixed;font-size:max(12px,calc(14px*var(--og-k,1)));width:24em;max-width:calc(100vw - 16px);background:var(--og-ink);color:var(--og-text);border-radius:10px;padding:1.04em 1.18em;pointer-events:auto;
   box-shadow:0 10px 34px rgba(0,0,0,.34),0 0 0 1px rgba(255,255,255,.06) inset;line-height:1.5}
 .og-callout.og-in{animation:ogIn .2s cubic-bezier(.2,.7,.3,1) both}
 .og-callout--wide{width:37em}
@@ -301,7 +301,7 @@ The reason for securing the transponder is stated as the instruction states it. 
 @keyframes ogIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .og-arrow{position:absolute;width:12px;height:12px;background:var(--og-ink);transform:rotate(45deg);border-radius:2px}
 .og-head{display:flex;align-items:center;gap:.6em;margin-bottom:.3em}
-.og-eyebrow{flex:1;font:700 .78em/1.2 Inter,Roboto,sans-serif;letter-spacing:.9px;text-transform:uppercase;color:var(--og-teal-soft)}
+.og-eyebrow{flex:1;font:700 .78em/1.2 Inter,Roboto,sans-serif;font-size:max(12px,.78em);letter-spacing:.9px;text-transform:uppercase;color:var(--og-teal-soft)}
 .og-x{appearance:none;border:0;background:transparent;color:var(--og-text-2);width:24px;height:24px;border-radius:6px;cursor:pointer;display:grid;place-items:center;margin:-4px -6px -4px 0}
 .og-x:hover{background:rgba(255,255,255,.1);color:#fff}
 .og-x svg{width:16px;height:16px}
@@ -312,26 +312,26 @@ The reason for securing the transponder is stated as the instruction states it. 
 .og-body b{font-weight:600;color:#fff}
 .og-body .og-why{color:inherit;margin-top:1em}
 .og-body .og-why:first-child{margin-top:0}
-.og-body .og-lbl{display:block;font:700 .74em/1.2 Inter,Roboto,sans-serif;letter-spacing:.8px;text-transform:uppercase;color:var(--og-teal-soft);margin-bottom:4px}
-.og-body .og-note{color:var(--og-text-2);font-size:.93em;margin-top:.8em}
+.og-body .og-lbl{display:block;font:700 .74em/1.2 Inter,Roboto,sans-serif;font-size:max(12px,.74em);letter-spacing:.8px;text-transform:uppercase;color:var(--og-teal-soft);margin-bottom:4px}
+.og-body .og-note{color:var(--og-text-2);font-size:max(12px,.93em);margin-top:.8em}
 .og-body .og-note:first-child{margin-top:0}
 .og-nw{white-space:nowrap}
 .og-opts{display:grid;grid-template-columns:1fr 1fr;gap:.55em;margin-top:.7em}
 .og-opt{appearance:none;display:flex;gap:.6em;align-items:flex-start;text-align:left;border:1px solid var(--og-line);background:rgba(255,255,255,.04);color:var(--og-text);border-radius:8px;padding:.6em .7em;font:inherit;line-height:1.35;cursor:pointer}
 .og-opt:hover{background:rgba(125,227,212,.12);border-color:rgba(125,227,212,.5)}
 .og-opt b{display:block;color:#fff;font-weight:600}
-.og-opt .og-desc{display:block;color:var(--og-text-2);font-size:.93em;text-wrap:pretty}
+.og-opt .og-desc{display:block;color:var(--og-text-2);font-size:max(12px,.93em);text-wrap:pretty}
 .og-opt--done b{color:var(--og-text-2)}
-.og-num{flex:none;display:grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;background:var(--og-teal-soft);color:#062B27;font:700 .85em/1 Inter,Roboto,sans-serif}
+.og-num{flex:none;display:grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;background:var(--og-teal-soft);color:#062B27;font:700 .85em/1 Inter,Roboto,sans-serif;font-size:max(12px,.85em)}
 .og-opt--done .og-num{background:transparent;color:var(--og-teal-soft);border:1.5px solid rgba(125,227,212,.6)}
-.og-ring--num .og-num{position:absolute;left:-11px;top:-11px;width:20px;height:20px;font-size:11.5px;box-shadow:0 0 0 2px #fff}
+.og-ring--num .og-num{position:absolute;left:-11px;top:-11px;width:21px;height:21px;font-size:12px;box-shadow:0 0 0 2px #fff}
 .og-alts{margin-top:.8em;padding-top:.65em;border-top:1px solid var(--og-line)}
-.og-alts-h{font:700 .74em/1.2 Inter,Roboto,sans-serif;letter-spacing:.8px;text-transform:uppercase;color:var(--og-text-2);margin-bottom:4px}
-.og-alt{appearance:none;display:flex;align-items:center;gap:6px;width:100%;text-align:left;border:0;background:transparent;color:var(--og-teal-soft);font:500 .96em/1.35 Roboto,Inter,sans-serif;padding:.3em 6px;margin:0 -6px;border-radius:6px;cursor:pointer}
+.og-alts-h{font:700 .74em/1.2 Inter,Roboto,sans-serif;font-size:max(12px,.74em);letter-spacing:.8px;text-transform:uppercase;color:var(--og-text-2);margin-bottom:4px}
+.og-alt{appearance:none;display:flex;align-items:center;gap:6px;width:100%;text-align:left;border:0;background:transparent;color:var(--og-teal-soft);font:500 .96em/1.35 Roboto,Inter,sans-serif;font-size:max(12px,.96em);padding:.3em 6px;margin:0 -6px;border-radius:6px;cursor:pointer}
 .og-alt:hover{background:rgba(125,227,212,.12);color:#B6F3EA}
 .og-alt::after{content:"›";margin-left:auto;font-size:1.2em;line-height:1;opacity:.8}
 .og-foot{display:flex;align-items:center;gap:.6em;margin-top:.9em}
-.og-btn{appearance:none;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:7px;height:2.25em;padding:0 .9em;font:600 .93em/1 Inter,Roboto,sans-serif;cursor:pointer}
+.og-btn{appearance:none;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:7px;height:2.25em;padding:0 .9em;font:600 .93em/1 Inter,Roboto,sans-serif;font-size:max(12px,.93em);cursor:pointer}
 .og-btn:hover{background:rgba(255,255,255,.1)}
 .og-btn--primary{background:var(--og-teal-soft);border-color:var(--og-teal-soft);color:#062B27}
 .og-btn--primary:hover{background:#9BEDE0;border-color:#9BEDE0}
@@ -835,7 +835,7 @@ The reason for securing the transponder is stated as the instruction states it. 
     var shell = q('.app-shell'), header = shell && q('header', shell), stage = shell && shell.firstElementChild;
     if (!header || !stage || barHidden) { bar.style.display = 'none'; if (mode !== 'off') setMode('off'); return; }
     var h = header.getBoundingClientRect(), st = stage.getBoundingClientRect();
-    var k = Math.max(0.78, Math.min(1.12, h.height / 52));
+    var k = Math.max(12 / 13.5, Math.min(1.12, h.height / 52));
     var ck = Math.max(0.84, Math.min(1.12, h.height / 52)).toFixed(3);
     if (root.style.getPropertyValue('--og-k') !== ck) { root.style.setProperty('--og-k', ck); renderedKey = null; dirty = true; }
     bar.style.display = 'flex';
