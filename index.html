@@ -280,7 +280,7 @@ The reason for securing the transponder is stated as the instruction states it. 
 .og-pill--ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.7)}
 .og-pill--ghost[aria-pressed=true]{background:#fff;color:#17212B;border-color:#fff}
 .og-pill--icon{width:32px;padding:0;justify-content:center}
-.og-pill--icon.og-spin svg{animation:ogSpin .5s cubic-bezier(.3,.7,.3,1)}
+.og-pill.og-spin svg{animation:ogSpin .5s cubic-bezier(.3,.7,.3,1)}
 @keyframes ogSpin{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
 .og-pill--main.og-invite::after{content:"";position:absolute;inset:-1.5px;border-radius:999px;box-shadow:0 0 0 0 rgba(125,227,212,.7);animation:ogInvite 2.4s ease-out infinite;pointer-events:none}
 @keyframes ogInvite{0%{box-shadow:0 0 0 0 rgba(125,227,212,.65)}70%,100%{box-shadow:0 0 0 11px rgba(125,227,212,0)}}
@@ -340,7 +340,7 @@ The reason for securing the transponder is stated as the instruction states it. 
 .og-dot{appearance:none;border:0;padding:0;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.28);cursor:pointer}
 .og-dot:hover{background:rgba(255,255,255,.55)}
 .og-dot[aria-current=true]{background:var(--og-teal-soft);width:18px;border-radius:4px}
-@media (prefers-reduced-motion:reduce){.og-pill--icon.og-spin svg,.og-ring,.og-pill--main.og-invite::after,.og-callout.og-in,.og-callout.og-swap *{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.og-pill.og-spin svg,.og-ring,.og-pill--main.og-invite::after,.og-callout.og-in,.og-callout.og-swap *{animation:none!important}}
 </style>
 <script id="og-script">
 /* Demo guide for the Tiered Reporting prototype.
@@ -787,7 +787,7 @@ The reason for securing the transponder is stated as the instruction states it. 
     pillNext.type = 'button'; pillNext.setAttribute('aria-pressed', 'false');
     pillTour = el('button', 'og-pill og-pill--ghost', ICON.info + '<span>Feature guide</span>');
     pillTour.type = 'button'; pillTour.setAttribute('aria-pressed', 'false');
-    pillRestart = el('button', 'og-pill og-pill--ghost og-pill--icon', ICON.restart);
+    pillRestart = el('button', 'og-pill og-pill--ghost', ICON.restart + '<span>Restart</span>');
     pillRestart.type = 'button'; pillRestart.setAttribute('aria-label', 'Restart the demo from the beginning'); pillRestart.title = 'Restart from the beginning';
     bar.appendChild(pillNext); bar.appendChild(pillTour); bar.appendChild(pillRestart);
     ring = el('div', 'og-ring'); ring.hidden = true;
